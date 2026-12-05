@@ -1,8 +1,9 @@
-# pathExists(file[, callback])
+# pathExists(file[, options][, callback])
 
-Test whether or not the given path exists by checking with the file system. Like [`fs.exists`](https://nodejs.org/api/fs.html#fs_fs_exists_path_callback), but with a normal callback signature (err, exists). Uses `fs.access` under the hood.
+Test whether or not the given path exists by checking with the file system. Like [`fs.exists`](https://nodejs.org/api/fs.html#fs_fs_exists_path_callback), but with a normal callback signature (err, exists). Uses `fs.access` by default. Set `followSymlinks` to `false` to check the final path entry using `fs.lstat`, even if that entry is a dangling symbolic link.
 
 - `file` `<String>`
+- `options.followSymlinks` `<boolean>`: defaults to `true`.
 - `callback` `<Function>`
   - `err` `<Error>`
   - `exists` `<boolean>`
@@ -33,3 +34,5 @@ async function example (f) {
 
 example(file)
 ```
+
+The synchronous form, `pathExistsSync(file[, options])`, supports the same option using `fs.lstatSync`. Without it, the synchronous form continues to use `fs.existsSync`.
