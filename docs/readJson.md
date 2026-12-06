@@ -45,7 +45,12 @@ example()
 
 ---
 
-`readJson()` can take a `throws` option set to `false` and it won't throw if the JSON is invalid. Example:
+With `{ throws: false }`, invalid JSON returns `null` (or passes `null` as the
+result to the callback). File read errors still reject the promise or reach the
+callback as its first argument. For example, a missing file still reports
+`ENOENT`. See [`readJsonSync()`](readJson-sync.md) for the synchronous behavior.
+
+Example:
 
 ```js
 const fs = require('fs-extra')
