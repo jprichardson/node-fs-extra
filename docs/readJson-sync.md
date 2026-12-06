@@ -18,7 +18,11 @@ console.log(packageObj.version) // => 2.0.0
 
 ---
 
-`readJsonSync()` can take a `throws` option set to `false` and it won't throw if the JSON is invalid. Example:
+With `{ throws: false }`, invalid JSON and file read errors (including a
+missing file) both return `null`. In contrast, the asynchronous
+[`readJson()`](readJson.md) still reports file read errors with this option.
+
+Example:
 
 ```js
 const fs = require('fs-extra')
