@@ -45,7 +45,7 @@ example()
 
 ---
 
-`readJson()` can take a `throws` option set to `false` and it won't throw if the JSON is invalid. Example:
+`readJson()` can take a `throws` option set to `false` and it won't throw if the JSON is invalid. It also returns `null` instead of throwing if the file can't be read (for example, it doesn't exist), matching `readJsonSync()`. Example:
 
 ```js
 const fs = require('fs-extra')
